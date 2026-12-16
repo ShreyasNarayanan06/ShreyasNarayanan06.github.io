@@ -44,20 +44,16 @@
             margin-inline: auto;
         }
         .art {
-            width: fit-content;
+            width: 100%;
             margin: 0 0 36px;
-            color: #627875;
+            border-radius: 6px;
+            overflow: hidden;
+            background: #030408;
         }
-        .art pre {
-            margin: 0;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-            font-size: clamp(7px, 1.9vw, 9px);
-            width: 64ch;
-            height: 21.6em;
-            line-height: 1.2;
-            letter-spacing: 0;
-            white-space: pre;
-            font-variant-ligatures: none;
+        .art canvas {
+            display: block;
+            width: 100%;
+            aspect-ratio: 2 / 1;
         }
         h1 {
             margin: 0 0 22px;
@@ -114,26 +110,9 @@
 </head>
 <body>
     <main>
-        <!-- Planet animation from ascii.rest by bas3line; MIT license in assets/ascii/LICENSE. -->
+        <!-- Earthrise animation from ascii.rest by bas3line; MIT license in assets/ascii/LICENSE. -->
         <div class="art" aria-hidden="true">
-            <pre id="ascii-art">                                                    ·
- .                                              .
-                             #%#%%%
-          =========:::::-=++####%###%%#                ·
-       ====,...,,,,,,,=#====+*++######*#*#    ·
-     ==- ..,,,,=+#@@@%*#+-==--=====+++===+*==-=
-    ==- ..,,,=@@@@  ##*##*+=-----=-----===*@,..,===
-     =- ..,,,@@@@  +###=:-++**#****++++++=*@@%+,,..:==
-      ==:.,,,-@@@  =---=#=++*#***********##@@@@@+,,,.,===
-       ===,.,,,+@@@+=----===****++*******#%@@  @@@-,,,.:==
-          ==:..,,-+%#==-:--:::-=***+==--+*%@@  @@@@,,,.. -=
-             ===,..,,==+#++=--::::::--=+*%@@  @@@@=,,,.. -==.
-                 =-=:-=.,,:==--***===+*%@@@@@@#+=,,,,.. -==
-                      =*#*::-=:...,,,,,,,,,,,,,,,...,====
-                         @@@@****#%###:::::::=========
-                             @@@@@@
-
-</pre>
+            <canvas id="ascii-art"></canvas>
         </div>
         <h1>Shreyas Narayanan</h1>
         <p>I like building hardware and the software that makes it work.
@@ -148,7 +127,7 @@
         </nav>
     </main>
     <script type="module">
-        import * as piece from "./assets/ascii/planet.js";
+        import * as piece from "./assets/ascii/earthrise.js";
         import { mount } from "./assets/ascii/mount.js";
 
         mount(document.getElementById("ascii-art"), piece);
